@@ -438,67 +438,7 @@ nav a.nav-login:hover {
   padding: 10px 14px;
 }
 
-/* Loading Screen */
-/*.loader {
-  position: fixed;
-  inset: 0;
-  z-index: 100;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  background: var(--brand-deep);
-  color: white;
-   /Backup: hides the screen even if the script does not run 
-  animation: loader-hide 0.5s ease 6s forwards;
-}
-
-.loader.done {
-  animation: loader-hide 0.5s ease forwards;
-}
-
-.loader-logo {
-  position: relative;
-  display: grid;
-  place-items: center;
-  width: 170px;
-  height: 170px;
-}
-
-.loader-logo::before {
-  content: "";
-  position: absolute;
-  inset: 0;
-  border: 5px solid rgba(255, 255, 255, 0.2);
-  border-top-color: var(--accent);
-  border-radius: 50%;
-  animation: loader-spin 1s linear infinite;
-}
-
-.loader-logo img {
-  width: 128px;
-}
-
-@keyframes loader-spin {
-  to {
-    transform: rotate(360deg);
-  }
-}
-
-@keyframes loader-hide {
-  to {
-    opacity: 0;
-    visibility: hidden;
-  }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .loader-logo::before {
-    animation: none;
-  }
-}
-
-/Screens 
+/* Screens */
 .hidden {
   display: none !important;
 }
