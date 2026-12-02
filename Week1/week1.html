@@ -1,70 +1,97 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="Campus Notices provides students with the latest academic announcements, campus events, facilities updates, and important deadlines.">
+  <meta name="description" content="Campus Notices of Polytechnic College of La Union provides students with the latest academic announcements, campus events, facilities updates, and important deadlines.">
 
-  <title>Campus Notices</title>
-  <!--<link rel="stylesheet" href="week1.css">-->
+  <title>Campus Notices | Polytechnic College of La Union</title>
+  <link rel="icon" href="Week2/pcluLogo.png" type="image/svg+xml">
+  <link rel="stylesheet" href="week1.css">
 </head>
 
 <body>
 
-  <header>
-    <h1>Campus Notices</h1>
+  <header class="site-header">
+    <div class="wrap header-row">
+      <a class="brand" href="#top">
+        <img src="images/logo-placeholder.svg" alt="" width="48" height="48">
+        <span>Polytechnic College of La Union</span>
+      </a>
 
-    <!-- Navigation -->
-    <nav aria-label="Main">
-      <ul>
-        <li><a href="#notices">Notices</a></li>
-        <li><a href="#deadlines">Deadlines</a></li>
-        <li><a href="#submit">Post a notice</a></li>
-        <li><a href="#subscribe">Subscribe</a></li>
-      </ul>
-    </nav>
+      <!-- Navigation -->
+      <nav aria-label="Main">
+        <ul>
+          <li><a href="#notices">Notices</a></li>
+          <li><a href="#deadlines">Deadlines</a></li>
+          <li><a href="#submit">Post a notice</a></li>
+          <li><a href="#subscribe">Subscribe</a></li>
+        </ul>
+      </nav>
+    </div>
   </header>
 
-  <main>
+  <!-- Hero Banner -->
+  <div class="hero" id="top">
+    <div class="wrap hero-row">
+      <div>
+        <h1>Campus Notices</h1>
+        <p>Announcements, events, facilities updates and deadlines for PCLU students in Agoo, La Union.</p>
+        <p class="actions">
+          <a class="button" href="#notices">Read latest notices</a>
+          <a class="button button-outline" href="#deadlines">Check deadlines</a>
+        </p>
+      </div>
+      <img src="images/hero-campus.svg" alt="Illustration of a school building with students walking on campus" width="960" height="640">
+    </div>
+  </div>
+
+  <main class="wrap">
 
     <!-- First Section: Campus Notices -->
     <section id="notices">
       <h2>Latest Campus Notices</h2>
 
+      <div class="notice-grid">
+
       <!-- First Notice -->
-      <article class="notice">
-        <h2>Library hours extended</h2>
+      <article class="notice academic">
+        <img src="images/notice-library.svg" alt="Library shelves, an open book and a reading lamp" width="640" height="360">
+        <h3>Library hours extended</h3>
         <p class="meta">
-          <time datetime="2026-10-12">12 October 2026</time> ·
+          <time datetime="2026-10-12">12 October 2026</time>
           <span class="tag">Academic</span>
         </p>
         <p>The library stays open until 9 PM during midterm week.</p>
       </article>
 
       <!-- Second Notice -->
-      <article class="notice">
-        <h2>Enrollment schedule announced</h2>
+      <article class="notice announcement">
+        <img src="images/notice-enrollment.svg" alt="A calendar with one date checked" width="640" height="360">
+        <h3>Enrollment schedule announced</h3>
         <p class="meta">
-          <time datetime="2026-10-15">15 October 2026</time> ·
+          <time datetime="2026-10-15">15 October 2026</time>
           <span class="tag">Announcement</span>
         </p>
         <p>Students are advised to check the official enrollment schedule for the upcoming semester.</p>
       </article>
 
       <!-- Third Notice -->
-      <article class="notice">
-        <h2>Computer Laboratory Maintenance</h2>
+      <article class="notice facilities">
+        <img src="images/notice-computer-lab.svg" alt="Computers under maintenance" width="640" height="360">
+        <h3>Computer Laboratory Maintenance</h3>
         <p class="meta">
-          <time datetime="2026-10-18">18 October 2026</time> ·
+          <time datetime="2026-10-18">18 October 2026</time>
           <span class="tag">Facilities</span>
         </p>
         <p>The computer laboratory will undergo scheduled maintenance. Students are advised to use the alternative laboratory facilities.</p>
       </article>
 
+      </div>
+
       <!-- Categories List -->
       <h3>Notice Categories</h3>
-      <ul>
+      <ul class="categories">
         <li>Academic</li>
         <li>Announcements</li>
         <li>Facilities</li>
@@ -101,7 +128,7 @@
     </section>
 
     <!-- Third Section: Notice Submission Form -->
-    <section id="submit">
+    <section id="submit" class="panel">
       <h2>Post a Notice</h2>
 
       <form action="#" method="post">
@@ -148,6 +175,8 @@
 
     <!-- Fourth Section: Email Subscription -->
     <section id="subscribe">
+      <img src="images/subscribe-mail.svg" alt="" width="400" height="320">
+      <div>
       <h2>Subscribe to Campus Notices</h2>
       <p>Subscribe to receive updates about campus announcements and upcoming activities.</p>
 
@@ -158,10 +187,12 @@
         </p>
         <button type="submit">Subscribe</button>
       </form>
+      </div>
     </section>
   </main>
   <footer>
-    <p>College of Computer Science, DMMMSU-SLUC</p>
+    <p><strong>Polytechnic College of La Union</strong></p>
+    <p>San Nicolas Sur, Agoo, La Union</p>
   </footer>
 
 </body>

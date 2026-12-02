@@ -1,0 +1,163 @@
+// ---------- Storage helpers ----------
+const load = (key) => {
+  try {
+    return localStorage.getItem(key);
+  } catch {
+    return null;
+  }
+};
+
+const save = (key, value) => {
+  localStorage.setItem(key, value);
+};
+
+const getUsers = () => {
+  try {
+    return JSON.parse(load("users")) ?? [];
+  } catch {
+    return [];
+  }
+};
+
+const getCurrentUser = () =>
+  getUsers().find((u) => u.email === load("currentUser"));
+
+// ---------- Loading screen (every load and reload) ----------
+setTimeout(() => {
+  document.querySelector("#loader").classList.add("done");
+}, 2000);
+
+// ---------- Screens ----------
+const views = document.querySelectorAll(".view");
+const regForm = document.querySelector("#regForm");
+const logForm = document.querySelector("#logForm");
+const regMsg = document.querySelector("#regMsg");
+const logMsg = document.querySelector("#logMsg");
+const hello = document.querySelector("#welcomeText");
+
+const show = (name) => {
+  views.forEach((v) => {
+    v.classList.toggle("hidden", v.id !== `view-${name}`);
+  });
+};
+
+const updateHeader = (user) => {
+  document.querySelectorAll(".guest-only").forEach((el) => {
+    el.classList.toggle("hidden", Boolean(user));
+  });
+  document.querySelectorAll(".user-only").forEach((el) => {
+    el.classList.toggle("hidden", !user);
+  });
+};
+
+// The address ending (#login, #register, ...) decides which screen shows
+const route = () => {
+  const page = location.hash.slice(1);
+  const user = getCurrentUser();
+  updateHeader(user);
+
+  if (page === "welcome" && !user) {
+    location.hash = "login";
+  } else if ((page === "login" || page === "register") && user) {
+    location.hash = "welcome";
+  } else if (["login", "register", "welcome"].includes(page)) {
+    if (user) hello.textContent = `Welcome, ${user.name}!`;
+    show(page);
+    window.scrollTo({ top: 0, behavior: "instant" });
+  } else {
+    show("home");
+    document.getElementById(page)?.scrollIntoView();
+  }
+};
+
+window.addEventListener("hashchange", () => {
+  regMsg.textContent = "";
+  logMsg.textContent = "";
+  logMsg.classList.remove("success");
+  regForm.reset();
+  logForm.reset();
+  route();
+});
+
+// ---------- Register ----------
+regForm.addEventListener("submit", (e) => {
+  e.preventDefault();
+  const f = regForm.elements;
+  try {
+    const name = f.namedItem("name").value.trim();
+    const email = f.email.value.trim().toLowerCase();
+    if (!name) throw new Error("Enter your name");
+    if (f.password.value.length < 8)
+      throw new Error("Password too short");
+    if (f.password.value !== f.confirm.value)
+      throw new Error("Passwords do not match");
+    if (getUsers().some((u) => u.email === email))
+      throw new Error("Email already used");
+
+    const users = [...getUsers(), { name, email, password: f.password.value }];
+    save("users", JSON.stringify(users));
+    regForm.reset();
+
+    // Show the message after the login screen opens
+    window.addEventListener("hashchange", () => {
+      logMsg.textContent = "Account created. You can now log in.";
+      logMsg.classList.add("success");
+    }, { once: true });
+    location.hash = "login";
+  } catch (error) {
+    regMsg.textContent = error.message;
+  }
+});
+
+// ---------- Log in ----------
+logForm.addEventListener("submit", (e) => {
+  e.preventDefault();
+  const f = logForm.elements;
+  const email = f.email.value.trim().toLowerCase();
+  const user = getUsers().find((u) => u.email === email);
+
+  logMsg.classList.remove("success");
+  if (user && user.password === f.password.value) {
+    try {
+      save("currentUser", user.email);
+      logForm.reset();
+      location.hash = "welcome";
+    } catch {
+      logMsg.textContent = "Your browser blocked saving the login";
+    }
+  } else {
+    logMsg.textContent = "Wrong email or password";
+  }
+});
+
+// ---------- Log out ----------
+document.querySelectorAll(".logout").forEach((button) => {
+  button.addEventListener("click", () => {
+    try {
+      localStorage.removeItem("currentUser");
+    } catch {}
+    if (location.hash === "#login") route();
+    else location.hash = "login";
+  });
+});
+
+// ---------- Dark / Light theme ----------
+const root = document.documentElement;
+const toggle = document.querySelector("#themeToggle");
+
+const setTheme = (name) => {
+  root.dataset.theme = name;
+  toggle.textContent = name === "dark" ? "Light" : "Dark";
+};
+
+const systemDark = matchMedia("(prefers-color-scheme: dark)").matches;
+setTheme(load("theme") ?? (systemDark ? "dark" : "light"));
+
+toggle.addEventListener("click", () => {
+  setTheme(root.dataset.theme === "dark" ? "light" : "dark");
+  try {
+    save("theme", root.dataset.theme);
+  } catch {}
+});
+
+route();

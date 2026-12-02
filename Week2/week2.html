@@ -1,55 +1,281 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-theme="light">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>DMMMSU SLUC - Login</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="week2.css">
-</head>
-<body>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Campus Notices of Polytechnic College of La Union provides students with the latest academic announcements, campus events, facilities updates, and important deadlines.">
 
-  <!-- Header: logo + name, dark green line underneath -->
+  <title>Campus Notices | Polytechnic College of La Union</title>
+  <link rel="icon" href="pcluLogo.png" type="image/png">
+      <link rel="stylesheet" href="week2.css">
+    <!--<div class="loader-logo">
+      <img src="pcluLogo.png" alt="" width="192" height="184">
+    </div>
+    <p>Loading Campus Notices...</p>
+  </div>-->
+
   <header class="site-header">
-    <img class="brand-logo" src="DmmmsuLogo.png" alt="DMMMSU logo">
-    <span class="brand-name">DMMMSU SLUC</span>
+    <div class="wrap header-row">
+      <a class="brand" href="#top">
+        <img src="pcluLogo.png" alt="" width="192" height="184">
+        <span>Polytechnic College of La Union</span>
+      </a>
+
+      <!-- Navigation -->
+      <nav aria-label="Main">
+        <ul>
+          <li><a href="#notices">Notices</a></li>
+          <li><a href="#deadlines">Deadlines</a></li>
+          <li><a href="#submit">Post a notice</a></li>
+          <li><a href="#subscribe">Subscribe</a></li>
+          <li class="guest-only"><a class="nav-login" href="#login">Login</a></li>
+          <li class="guest-only"><a class="nav-signup" href="#register">Sign up</a></li>
+          <li class="user-only hidden"><a class="nav-login" href="#welcome">My account</a></li>
+          <li class="user-only hidden"><button type="button" class="nav-signup logout">Log out</button></li>
+          <li><button type="button" class="theme" id="themeToggle">Dark</button></li>
+        </ul>
+      </nav>
+    </div>
   </header>
 
-  <div class="page-body">
+  <!-- Home Screen -->
+  <div class="view" id="view-home">
 
-    <!-- Navigation (sits just below the green line) -->
-    <nav class="main-nav">
-      <a href="#">Home</a>
-      <a href="#">About</a>
-      <a href="#">Contact</a>
-      <a href="#">News</a>  
-    </nav>
-
-    <!-- Left column: login form -->
-    <section class="login-column">
-      <form>
-           <h3>Login Form</h3>
-           <label>Username</label> 
-           <input type="text" name="username" required></input>
-           <label>Password</label>
-           <input type="password" name="password" required></input>
-           <button type="submit">Register</button>
-        </form>
-    </section>
-
-    <!-- Right column: staggered campus images -->
-    <section class="gallery-column">
-      <img class="gallery-img img-top" src="sluc.jpg" alt="DMMMSU SLUC campus sign">
-      <img class="gallery-img img-middle" src="dmsusluc.jpg" alt="DMMMSU SLUC campus banner">
-      <img class="gallery-img img-bottom" src="slc.png" alt="DMMMSU campuses overview">
-    </section>
-
+  <!-- Hero Banner -->
+  <div class="hero" id="top">
+    <div class="wrap hero-row">
+      <div>
+        <h1>Campus Notices</h1>
+        <p>Announcements, events, facilities updates and deadlines for PCLU students in Agoo, La Union.</p>
+        <p class="actions">
+          <a class="button" href="#notices">Read latest notices</a>
+          <a class="button button-outline" href="#deadlines">Check deadlines</a>
+        </p>
+      </div>
+      <figure>
+        <img src="pcluBuilding.jpg" alt="The Polytechnic College of La Union building seen from the street" width="449" height="683">
+        <figcaption>Photo: La Union TV</figcaption>
+      </figure>
+    </div>
   </div>
 
-  <!-- Footer: dark green line + centered text -->
-  <footer class="site-footer">
-    <p>All Rights Reserved 2027</p>
+  <main class="wrap">
+
+    <!-- First Section: Campus Notices -->
+    <section id="notices">
+      <h2>Latest Campus Notices</h2>
+
+      <div class="notice-grid">
+
+      <!-- First Notice -->
+      <article class="notice academic">
+        <img src="notice-library.svg" alt="Library shelves, an open book and a reading lamp" width="640" height="360">
+        <h3>Library hours extended</h3>
+        <p class="meta">
+          <time datetime="2026-10-12">12 October 2026</time>
+          <span class="tag">Academic</span>
+        </p>
+        <p>The library stays open until 9 PM during midterm week.</p>
+      </article>
+
+      <!-- Second Notice -->
+      <article class="notice announcement">
+        <img src="notice-enrollment.svg" alt="A calendar with one date checked" width="640" height="360">
+        <h3>Enrollment schedule announced</h3>
+        <p class="meta">
+          <time datetime="2026-10-15">15 October 2026</time>
+          <span class="tag">Announcement</span>
+        </p>
+        <p>Students are advised to check the official enrollment schedule for the upcoming semester.</p>
+      </article>
+
+      <!-- Third Notice -->
+      <article class="notice facilities">
+        <img src="notice-computer-lab.svg" alt="Computers under maintenance" width="640" height="360">
+        <h3>Computer Laboratory Maintenance</h3>
+        <p class="meta">
+          <time datetime="2026-10-18">18 October 2026</time>
+          <span class="tag">Facilities</span>
+        </p>
+        <p>The computer laboratory will undergo scheduled maintenance. Students are advised to use the alternative laboratory facilities.</p>
+      </article>
+
+      </div>
+
+      <!-- Categories List -->
+      <h3>Notice Categories</h3>
+      <ul class="categories">
+        <li>Academic</li>
+        <li>Announcements</li>
+        <li>Facilities</li>
+        <li>Events</li>
+        <li>Student Activities</li>
+      </ul>
+    </section>
+
+    <!-- Second Section: Upcoming Deadlines -->
+    <section id="deadlines">
+      <h2>Upcoming Deadlines</h2>
+
+      <table>
+        <caption>Deadlines this month</caption>
+
+        <thead>
+          <tr>
+            <th scope="col">Activity</th>
+            <th scope="col">Date</th>
+          </tr>
+        </thead>
+
+        <tbody>
+          <tr>
+            <td>Enrolment ends</td>
+            <td>20 January</td>
+          </tr>
+          <tr>
+            <td>Programming contest registration</td>
+            <td>25 January</td>
+          </tr>
+        </tbody>
+      </table>
+    </section>
+
+    <!-- Third Section: Notice Submission Form -->
+    <section id="submit" class="panel">
+      <h2>Post a Notice</h2>
+
+      <form action="#" method="post">
+
+        <p>
+          <label for="title">Title</label><br>
+          <input type="text" id="title" name="title" required maxlength="100">
+        </p>
+
+        <!-- Grouped Category and Date Fields -->
+        <fieldset>
+          <legend>Notice Details</legend>
+
+          <p>
+            <label for="category">Category</label><br>
+            <select id="category" name="category">
+              <option value="academic">Academic</option>
+              <option value="event">Event</option>
+              <option value="general">General</option>
+            </select>
+          </p>
+
+          <p>
+            <label for="date">Date</label><br>
+            <input type="date" id="date" name="date">
+          </p>
+
+        </fieldset>
+
+        <p>
+          <label for="message">Message</label><br>
+          <textarea id="message" name="message" rows="4" required></textarea>
+        </p>
+
+        <p>
+          <label for="email">Your email</label><br>
+          <input type="email" id="email" name="email" required>
+        </p>
+
+        <button type="submit">Post Notice</button>
+
+      </form>
+    </section>
+
+    <!-- Fourth Section: Email Subscription -->
+    <section id="subscribe">
+      <img src="subscribe-mail.svg" alt="" width="400" height="320">
+      <div>
+      <h2>Subscribe to Campus Notices</h2>
+      <p>Subscribe to receive updates about campus announcements and upcoming activities.</p>
+
+      <form action="#" method="post">
+        <p>
+          <label for="subscriber-email">Email Address</label><br>
+          <input type="email" id="subscriber-email" name="subscriber-email" required>
+        </p>
+        <button type="submit">Subscribe</button>
+      </form>
+      </div>
+    </section>
+  </main>
+  </div>
+
+  <!-- Log in Screen -->
+  <div class="view wrap auth hidden" id="view-login">
+    <section class="panel">
+      <h1>Log in</h1>
+      <p class="demo-note"><strong>Demo only.</strong> Accounts are saved only in this browser. Do not use a real password.</p>
+
+      <form id="logForm" method="post" action="#">
+        <p>
+          <label for="login-email">Email</label><br>
+          <input type="email" id="login-email" name="email" autocomplete="off" required>
+        </p>
+        <p>
+          <label for="login-password">Password</label><br>
+          <input type="password" id="login-password" name="password" autocomplete="off" required>
+        </p>
+
+        <button type="submit">Log in</button>
+        <p class="message" id="logMsg" role="alert"></p>
+      </form>
+
+      <p>No account yet? <a href="#register">Create an account</a></p>
+    </section>
+  </div>
+
+  <!-- Create account Screen -->
+  <div class="view wrap auth hidden" id="view-register">
+    <section class="panel">
+      <h1>Create account</h1>
+      <p class="demo-note"><strong>Demo only.</strong> Accounts are saved only in this browser. Do not use a real password.</p>
+
+      <form id="regForm" method="post" action="#">
+        <p>
+          <label for="reg-name">Full name</label><br>
+          <input type="text" id="reg-name" name="name" autocomplete="off" required>
+        </p>
+        <p>
+          <label for="reg-email">Email</label><br>
+          <input type="email" id="reg-email" name="email" autocomplete="off" required>
+        </p>
+        <p>
+          <label for="reg-password">Password (at least 8 characters)</label><br>
+          <input type="password" id="reg-password" name="password" autocomplete="new-password" required>
+        </p>
+        <p>
+          <label for="reg-confirm">Confirm password</label><br>
+          <input type="password" id="reg-confirm" name="confirm" autocomplete="new-password" required>
+        </p>
+
+        <button type="submit">Register</button>
+        <p class="message" id="regMsg" role="alert"></p>
+      </form>
+
+      <p>Already have an account? <a href="#login">Log in</a></p>
+    </section>
+  </div>
+
+  <!-- Welcome Screen -->
+  <div class="view wrap auth hidden" id="view-welcome">
+    <section class="panel">
+      <h1 id="welcomeText"></h1>
+      <p>You are logged in to Campus Notices.</p>
+      <p><a href="#notices">Read latest notices</a></p>
+      <button type="button" class="logout">Log out</button>
+    </section>
+  </div>
+
+  <footer>
+    <img src="pcluLogo.png" alt="Polytechnic College of La Union seal" width="192" height="184">
+    <p><strong>Polytechnic College of La Union</strong></p>
+    <p>San Nicolas Sur, Agoo, La Union</p>
+    <p><small>Student project. This is not an official PCLU website.</small></p>
   </footer>
 
 </body>
