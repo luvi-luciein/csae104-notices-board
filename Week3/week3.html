@@ -21,29 +21,45 @@
     <p>Loading Campus Notices...</p>
   </div>
 
-  <header class="site-header">
-    <div class="wrap header-row">
-      <a class="brand" href="#top">
-        <img src="pcluLogo.png" alt="" width="192" height="184">
-        <span>Polytechnic College of La Union</span>
-      </a>
-
-      <!-- Navigation -->
-      <nav aria-label="Main">
-        <ul>
-          <li><a href="#notices">Notices</a></li>
-          <li><a href="#deadlines">Deadlines</a></li>
-          <li><a href="#submit">Post a notice</a></li>
-          <li><a href="#subscribe">Subscribe</a></li>
-          <li class="guest-only"><a class="nav-login" href="#login">Login</a></li>
-          <li class="guest-only"><a class="nav-signup" href="#register">Sign up</a></li>
-          <li class="user-only hidden"><a class="nav-login" href="#welcome">My account</a></li>
-          <li class="user-only hidden"><button type="button" class="nav-signup logout">Log out</button></li>
-          <li><button type="button" class="theme" id="themeToggle">Dark</button></li>
-        </ul>
-      </nav>
-    </div>
+  <!-- Top bar (phones and tablets only) -->
+  <header class="topbar">
+    <button type="button" class="menu-button" id="menuButton" aria-label="Open menu" aria-expanded="false" aria-controls="sidebar">
+      <span></span><span></span><span></span>
+    </button>
+    <a class="topbar-brand" href="#top">
+      <img src="pcluLogo.png" alt="" width="192" height="184">
+      <span>Campus Notices</span>
+    </a>
   </header>
+
+  <div class="overlay hidden" id="overlay"></div>
+
+  <!-- Sidebar Navigation -->
+  <aside class="sidebar" id="sidebar">
+    <a class="brand" href="#top">
+      <img src="pcluLogo.png" alt="" width="192" height="184">
+      <span>Polytechnic College of La Union</span>
+    </a>
+
+    <nav aria-label="Main">
+      <ul class="nav-main">
+        <li><a href="#notices">Notices</a></li>
+        <li><a href="#deadlines">Deadlines</a></li>
+        <li><a href="#submit">Post a notice</a></li>
+        <li><a href="#subscribe">Subscribe</a></li>
+      </ul>
+
+      <ul class="nav-account">
+        <li class="guest-only"><a class="nav-login" href="#login">Login</a></li>
+        <li class="guest-only"><a class="nav-signup" href="#register">Sign up</a></li>
+        <li class="user-only hidden"><a class="nav-login" href="#welcome">My account</a></li>
+        <li class="user-only hidden"><button type="button" class="nav-signup logout">Log out</button></li>
+        <li><button type="button" class="theme" id="themeToggle">Dark</button></li>
+      </ul>
+    </nav>
+  </aside>
+
+  <div class="page">
 
   <!-- Home Screen -->
   <div class="view" id="view-home">
@@ -284,6 +300,8 @@
     <p>San Nicolas Sur, Agoo, La Union</p>
     <p><small>Student project. This is not an official PCLU website.</small></p>
   </footer>
+
+  </div>
 
 </body>
 </html>

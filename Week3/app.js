@@ -160,4 +160,28 @@ toggle.addEventListener("click", () => {
   } catch {}
 });
 
+// ---------- Sidebar menu (phones and tablets) ----------
+const sidebar = document.querySelector("#sidebar");
+const overlay = document.querySelector("#overlay");
+const menuButton = document.querySelector("#menuButton");
+
+const setMenu = (open) => {
+  sidebar.classList.toggle("open", open);
+  overlay.classList.toggle("hidden", !open);
+  menuButton.setAttribute("aria-expanded", String(open));
+  menuButton.setAttribute("aria-label", open ? "Close menu" : "Open menu");
+};
+
+menuButton.addEventListener("click", () => {
+  setMenu(!sidebar.classList.contains("open"));
+});
+overlay.addEventListener("click", () => setMenu(false));
+sidebar.addEventListener("click", (e) => {
+  if (e.target.closest("a, .logout")) setMenu(false);
+});
+document.addEventListener("keydown", (e) => {
+  if (e.key === "Escape") setMenu(false);
+});
+window.addEventListener("hashchange", () => setMenu(false));
+
 route();
