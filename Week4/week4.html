@@ -1,0 +1,290 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Campus Notices of Polytechnic College of La Union provides students with the latest academic announcements, campus events, facilities updates, and important deadlines.">
+
+  <title>Campus Notices | Polytechnic College of La Union</title>
+  <link rel="icon" href="pcluLogo.png" type="image/png">
+  <link rel="stylesheet" href="week4.css">
+  <script src="notices.js" defer></script>
+  <script src="app.js" defer></script>
+</head>
+
+<body>
+
+  <!-- Loading Screen (shows on every load and reload) -->
+  <div class="loader" id="loader" role="status">
+    <div class="loader-logo">
+      <img src="pcluLogo.png" alt="" width="192" height="184">
+    </div>
+    <p>Loading Campus Notices...</p>
+  </div>
+
+  <!-- Top bar (phones and tablets only) -->
+  <header class="topbar">
+    <button type="button" class="menu-button" id="menuButton" aria-label="Open menu" aria-expanded="false" aria-controls="sidebar">
+      <span></span><span></span><span></span>
+    </button>
+    <a class="topbar-brand" href="#top">
+      <img src="pcluLogo.png" alt="" width="192" height="184">
+      <span>Campus Notices</span>
+    </a>
+  </header>
+
+  <div class="overlay hidden" id="overlay"></div>
+
+  <!-- Sidebar Navigation -->
+  <aside class="sidebar" id="sidebar">
+    <a class="brand" href="#top">
+      <img src="pcluLogo.png" alt="" width="192" height="184">
+      <span>Polytechnic College of La Union</span>
+    </a>
+
+    <!-- Search -->
+    <div class="search-box">
+      <form class="search" id="searchForm" role="search">
+        <label class="visually-hidden" for="searchInput">Search notices and deadlines</label>
+        <input type="search" id="searchInput" placeholder="Search notices" autocomplete="off">
+        <button type="submit" aria-label="Search">
+          <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5 21 21"/></svg>
+        </button>
+      </form>
+      <p class="search-status" id="searchStatus" aria-live="polite"></p>
+    </div>
+
+    <nav aria-label="Main">
+      <ul class="nav-main">
+        <li><a href="#notices">Notices</a></li>
+        <li><a href="#deadlines">Deadlines</a></li>
+        <li><a href="#submit">Post a notice</a></li>
+        <li><a href="#subscribe">Subscribe</a></li>
+      </ul>
+
+      <ul class="nav-account">
+        <li class="guest-only"><a class="nav-login" href="#login">Login</a></li>
+        <li class="guest-only"><a class="nav-signup" href="#register">Sign up</a></li>
+        <li class="user-only hidden"><a class="nav-login" href="#welcome">My account</a></li>
+        <li class="user-only hidden"><button type="button" class="nav-signup logout">Log out</button></li>
+        <li><button type="button" class="theme" id="themeToggle">Dark</button></li>
+      </ul>
+    </nav>
+  </aside>
+
+  <div class="page">
+
+  <!-- Home Screen -->
+  <div class="view" id="view-home">
+
+  <!-- Hero Banner (photo and gradient are set in week4.css) -->
+  <div class="hero" id="top">
+    <div class="wrap hero-row">
+      <div class="hero-text">
+        <h1>Campus <span class="gold">Notices</span></h1>
+        <p>Announcements, events, facilities updates and deadlines for PCLU students in Agoo, La Union.</p>
+        <p class="actions">
+          <a class="button" href="#notices">Read latest notices</a>
+          <a class="button button-outline" href="#deadlines">Check deadlines</a>
+        </p>
+      </div>
+    </div>
+    <p class="hero-credit">Photo: La Union TV</p>
+  </div>
+
+  <main class="wrap">
+
+    <!-- First Section: Campus Notices -->
+    <section id="notices">
+      <h2>Latest Campus Notices</h2>
+
+      <!-- Notice cards are drawn by app.js from the list in notices.js -->
+      <div class="notice-grid" id="noticeList"></div>
+      <p class="no-results hidden" id="noNotices">No notices match your search or category.</p>
+      <p><button type="button" class="chip" id="resetNotices">Reset notices</button></p>
+
+      <!-- Categories List -->
+      <h3>Notice Categories</h3>
+      <ul class="categories" id="categoryFilters">
+        <li><button type="button" class="chip" data-category="all" aria-pressed="true">All</button></li>
+        <li><button type="button" class="chip" data-category="Academic" aria-pressed="false">Academic</button></li>
+        <li><button type="button" class="chip" data-category="Announcements" aria-pressed="false">Announcements</button></li>
+        <li><button type="button" class="chip" data-category="Facilities" aria-pressed="false">Facilities</button></li>
+        <li><button type="button" class="chip" data-category="Events" aria-pressed="false">Events</button></li>
+        <li><button type="button" class="chip" data-category="Student Activities" aria-pressed="false">Student Activities</button></li>
+      </ul>
+    </section>
+
+    <!-- Second Section: Upcoming Deadlines -->
+    <section id="deadlines">
+      <h2>Upcoming Deadlines</h2>
+
+      <table>
+        <caption>Deadlines this month</caption>
+
+        <thead>
+          <tr>
+            <th scope="col">Activity</th>
+            <th scope="col">Date</th>
+          </tr>
+        </thead>
+
+        <tbody>
+          <tr>
+            <td>Enrolment ends</td>
+            <td>20 January</td>
+          </tr>
+          <tr>
+            <td>Programming contest registration</td>
+            <td>25 January</td>
+          </tr>
+        </tbody>
+      </table>
+      <p class="no-results hidden" id="noDeadlines">No deadlines match your search.</p>
+    </section>
+
+    <!-- Third Section: Notice Submission Form -->
+    <section id="submit" class="panel">
+      <h2>Post a Notice</h2>
+
+      <form id="noticeForm" action="#" method="post">
+
+        <p>
+          <label for="title">Title</label><br>
+          <input type="text" id="title" name="title" required maxlength="100">
+        </p>
+
+        <!-- Grouped Category and Date Fields -->
+        <fieldset>
+          <legend>Notice Details</legend>
+
+          <p>
+            <label for="category">Category</label><br>
+            <select id="category" name="category">
+              <option value="Academic">Academic</option>
+              <option value="Announcements">Announcements</option>
+              <option value="Facilities">Facilities</option>
+              <option value="Events">Events</option>
+              <option value="Student Activities">Student Activities</option>
+            </select>
+          </p>
+
+          <p>
+            <label for="date">Date</label><br>
+            <input type="date" id="date" name="date">
+          </p>
+
+        </fieldset>
+
+        <p>
+          <label for="message">Message</label><br>
+          <textarea id="message" name="message" rows="4" required></textarea>
+        </p>
+
+        <p>
+          <label for="email">Your email</label><br>
+          <input type="email" id="email" name="email" required>
+        </p>
+
+        <button type="submit">Post Notice</button>
+        <p class="message" id="postMsg" role="status"></p>
+
+      </form>
+    </section>
+
+    <!-- Fourth Section: Email Subscription -->
+    <section id="subscribe">
+      <img src="subscribe-mail.svg" alt="" width="400" height="320">
+      <div>
+      <h2>Subscribe to Campus Notices</h2>
+      <p>Subscribe to receive updates about campus announcements and upcoming activities.</p>
+
+      <form action="#" method="post">
+        <p>
+          <label for="subscriber-email">Email Address</label><br>
+          <input type="email" id="subscriber-email" name="subscriber-email" required>
+        </p>
+        <button type="submit">Subscribe</button>
+      </form>
+      </div>
+    </section>
+  </main>
+  </div>
+
+  <!-- Log in Screen -->
+  <div class="view wrap auth hidden" id="view-login">
+    <section class="panel">
+      <h1>Log in</h1>
+      <p class="demo-note"><strong>Demo only.</strong> Accounts are saved only in this browser. Do not use a real password.</p>
+
+      <form id="logForm" method="post" action="#">
+        <p>
+          <label for="login-email">Email</label><br>
+          <input type="email" id="login-email" name="email" autocomplete="off" required>
+        </p>
+        <p>
+          <label for="login-password">Password</label><br>
+          <input type="password" id="login-password" name="password" autocomplete="off" required>
+        </p>
+
+        <button type="submit">Log in</button>
+        <p class="message" id="logMsg" role="alert"></p>
+      </form>
+
+      <p>No account yet? <a href="#register">Create an account</a></p>
+    </section>
+  </div>
+
+  <!-- Create account Screen -->
+  <div class="view wrap auth hidden" id="view-register">
+    <section class="panel">
+      <h1>Create account</h1>
+      <p class="demo-note"><strong>Demo only.</strong> Accounts are saved only in this browser. Do not use a real password.</p>
+
+      <form id="regForm" method="post" action="#">
+        <p>
+          <label for="reg-name">Full name</label><br>
+          <input type="text" id="reg-name" name="name" autocomplete="off" required>
+        </p>
+        <p>
+          <label for="reg-email">Email</label><br>
+          <input type="email" id="reg-email" name="email" autocomplete="off" required>
+        </p>
+        <p>
+          <label for="reg-password">Password (at least 8 characters)</label><br>
+          <input type="password" id="reg-password" name="password" autocomplete="new-password" required>
+        </p>
+        <p>
+          <label for="reg-confirm">Confirm password</label><br>
+          <input type="password" id="reg-confirm" name="confirm" autocomplete="new-password" required>
+        </p>
+
+        <button type="submit">Register</button>
+        <p class="message" id="regMsg" role="alert"></p>
+      </form>
+
+      <p>Already have an account? <a href="#login">Log in</a></p>
+    </section>
+  </div>
+
+  <!-- Welcome Screen -->
+  <div class="view wrap auth hidden" id="view-welcome">
+    <section class="panel">
+      <h1 id="welcomeText"></h1>
+      <p>You are logged in to Campus Notices.</p>
+      <p><a href="#notices">Read latest notices</a></p>
+      <button type="button" class="logout">Log out</button>
+    </section>
+  </div>
+
+  <footer>
+    <img src="pcluLogo.png" alt="Polytechnic College of La Union seal" width="192" height="184">
+    <p><strong>Polytechnic College of La Union</strong></p>
+    <p>San Nicolas Sur, Agoo, La Union</p>
+    <p><small>Student project. This is not an official PCLU website.</small></p>
+  </footer>
+
+  </div>
+
+</body>
+</html>

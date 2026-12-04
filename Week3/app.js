@@ -109,6 +109,7 @@ regForm.addEventListener("submit", (e) => {
   }
 });
 
+/*remove comment to enable
 // ---------- Log in ----------
 logForm.addEventListener("submit", (e) => {
   e.preventDefault();
@@ -140,6 +141,7 @@ document.querySelectorAll(".logout").forEach((button) => {
     else location.hash = "login";
   });
 });
+*/
 
 // ---------- Dark / Light theme ----------
 const root = document.documentElement;
@@ -153,12 +155,14 @@ const setTheme = (name) => {
 const systemDark = matchMedia("(prefers-color-scheme: dark)").matches;
 setTheme(load("theme") ?? (systemDark ? "dark" : "light"));
 
+/*remove comment to enable
 toggle.addEventListener("click", () => {
   setTheme(root.dataset.theme === "dark" ? "light" : "dark");
   try {
     save("theme", root.dataset.theme);
   } catch {}
 });
+*/
 
 // ---------- Sidebar menu (phones and tablets) ----------
 const sidebar = document.querySelector("#sidebar");
