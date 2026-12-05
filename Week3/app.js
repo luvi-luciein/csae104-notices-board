@@ -50,6 +50,7 @@ const updateHeader = (user) => {
   });
 };
 
+/*remove comment to enable
 // The address ending (#login, #register, ...) decides which screen shows
 const route = () => {
   const page = location.hash.slice(1);
@@ -79,6 +80,7 @@ window.addEventListener("hashchange", () => {
   route();
 });
 
+/*
 // ---------- Register ----------
 regForm.addEventListener("submit", (e) => {
   e.preventDefault();
@@ -108,6 +110,7 @@ regForm.addEventListener("submit", (e) => {
     regMsg.textContent = error.message;
   }
 });
+*/
 
 /*remove comment to enable
 // ---------- Log in ----------
@@ -155,14 +158,14 @@ const setTheme = (name) => {
 const systemDark = matchMedia("(prefers-color-scheme: dark)").matches;
 setTheme(load("theme") ?? (systemDark ? "dark" : "light"));
 
-/*remove comment to enable
+
 toggle.addEventListener("click", () => {
   setTheme(root.dataset.theme === "dark" ? "light" : "dark");
   try {
     save("theme", root.dataset.theme);
   } catch {}
 });
-*/
+
 
 // ---------- Sidebar menu (phones and tablets) ----------
 const sidebar = document.querySelector("#sidebar");
